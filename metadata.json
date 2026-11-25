@@ -1,0 +1,6 @@
+{
+  "name": "CoffeeShop.com",
+  "description": "Good Coffee, Good Mood. Artisanal specialty coffee, freshly roasted beans, cozy café atmosphere, and online ordering with fast delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
