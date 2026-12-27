@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowRight, Plus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useRouter } from '../context/RouterContext';
 import { MenuItem } from '../types';
+import { IMAGES } from '../lib/images';
 
 export const MenuSection: React.FC = () => {
-  const { addToCart, openCustomizer, openFullMenuModal } = useCart();
+  const { addToCart, openCustomizer } = useCart();
+  const { navigate } = useRouter();
   const [addedItemId, setAddedItemId] = useState<string | null>(null);
 
   // The 4 prominent items displayed on the wireframe
@@ -15,7 +18,7 @@ export const MenuSection: React.FC = () => {
       category: 'hot',
       price: 4.99,
       description: 'Velvety espresso with rich microfoam and floral rosette art.',
-      image: '/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg',
+      image: IMAGES.heroCappuccinoLatteArt,
     },
     {
       id: 'iced-coffee',
@@ -23,7 +26,7 @@ export const MenuSection: React.FC = () => {
       category: 'iced',
       price: 4.99,
       description: 'Slow-brewed dark roast poured over clear ice with cream.',
-      image: '/src/assets/images/iced_caramel_macchiato_1794499937755.jpg',
+      image: IMAGES.icedCaramelMacchiato,
     },
     {
       id: 'espresso',
@@ -31,7 +34,7 @@ export const MenuSection: React.FC = () => {
       category: 'espresso',
       price: 3.99,
       description: 'Intense double shot arabica extraction with golden hazelnut crema.',
-      image: '/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg',
+      image: IMAGES.espressoExtractionBarista,
     },
     {
       id: 'mocha',
@@ -39,7 +42,7 @@ export const MenuSection: React.FC = () => {
       category: 'hot',
       price: 5.49,
       description: 'Dark Belgian chocolate, espresso, steamed milk & fresh cream.',
-      image: '/src/assets/images/iced_caramel_macchiato_1794499937755.jpg',
+      image: IMAGES.icedCaramelMacchiato,
     },
   ];
 
@@ -115,7 +118,7 @@ export const MenuSection: React.FC = () => {
         {/* View Full Menu Button */}
         <div className="flex justify-center">
           <button
-            onClick={openFullMenuModal}
+            onClick={() => navigate('menu')}
             className="inline-flex items-center gap-2.5 bg-[#1B3B2B] hover:bg-[#142D21] text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:translate-y-[-1px] active:translate-y-[0px]"
           >
             <span>View Full Menu</span>

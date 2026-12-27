@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { CartItem, CartItemOption, MenuItem, Order } from '../types';
 import { coffeeApi } from '../services/apiClient';
+import { useFirebase } from './FirebaseContext';
 
 interface CartContextType {
   items: CartItem[];
@@ -47,6 +48,7 @@ const DEFAULT_OPTIONS: CartItemOption = {
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, authReady } = useFirebase();
   const [items, setItems] = useState<CartItem[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -68,6 +70,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isOrderTrackerOpen, setIsOrderTrackerOpen] = useState(false);
 
   const refreshOrders = useCallback(async () => {
+    if (!authReady) return;
     const orders = await coffeeApi.getOrders();
     setRecentOrders(orders);
     setActiveOrderState((prev) => {
@@ -77,11 +80,29 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return orders[0] || null;
     });
-  }, []);
+  }, [authReady]);
 
+  // Gate Firestore onSnapshot on authReady + verified user; fallback to local cache otherwise
+  const userId = user?.uid;
+  const emailVerified = Boolean(user?.emailVerified);
   useEffect(() => {
-    refreshOrders();
-  }, [refreshOrders]);
+    if (!authReady) return;
+    if (userId && emailVerified) {
+      const unsubscribe = coffeeApi.subscribeToUserOrders(userId, (cloudOrders) => {
+        setRecentOrders(cloudOrders);
+        setActiveOrderState((prev) => {
+          if (prev) {
+            const matched = cloudOrders.find((o) => o.id === prev.id);
+            if (matched) return matched;
+          }
+          return cloudOrders[0] || null;
+        });
+      });
+      return unsubscribe;
+    }
+
+    void refreshOrders();
+  }, [authReady, userId, emailVerified, refreshOrders]);
 
   // Subscribe to real-time updates for activeOrder
   useEffect(() => {

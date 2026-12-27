@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Coffee, Award, Users } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { IMAGES } from '../lib/images';
 
 export const AboutSection: React.FC = () => {
   const { openTableBooking } = useCart();
@@ -15,7 +16,7 @@ export const AboutSection: React.FC = () => {
             <div className="relative group max-w-md w-full">
               <div className="w-full aspect-square rounded-[3rem] sm:rounded-full overflow-hidden border-4 border-[#F0E4D7] shadow-xl relative bg-[#E8DDD0]">
                 <img
-                  src="/src/assets/images/cozy_cafe_interior_1794499927872.jpg"
+                  src={IMAGES.cozyCafeInterior}
                   alt="Coffee lovers enjoying handcrafted coffee in our café"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

@@ -1,13 +1,16 @@
+export type PageRoute = 'home' | 'menu' | 'about' | 'gallery' | 'blog' | 'contact' | 'checkout';
+
 export interface MenuItem {
   id: string;
   name: string;
-  category: 'hot' | 'iced' | 'espresso' | 'specials' | 'bakery';
+  category: 'hot' | 'iced' | 'espresso' | 'specials' | 'bakery' | 'beans';
   price: number;
   description: string;
   image: string;
   rating?: number;
   calories?: number;
   isPopular?: boolean;
+  dietary?: string;
 }
 
 export type MilkType = 'Whole Milk' | 'Oat Milk' | 'Almond Milk' | 'Skim Milk' | 'None';
@@ -66,15 +69,19 @@ export interface OrderCourier {
 
 export interface Order {
   id: string;
+  userId?: string;
   orderNumber: string;
   items: CartItem[];
   customer: OrderCustomerDetails;
   subtotal: number;
+  discount?: number;
+  promoCode?: string;
   tax: number;
   deliveryFee: number;
   tip: number;
   total: number;
   createdAt: string;
+  updatedAt?: string;
   estimatedArrivalAt: string;
   status: OrderStatus;
   statusHistory: OrderStatusEvent[];
@@ -83,6 +90,7 @@ export interface Order {
 
 export interface TableBooking {
   id: string;
+  userId?: string;
   name: string;
   phone: string;
   email: string;
@@ -90,7 +98,9 @@ export interface TableBooking {
   date: string;
   time: string;
   notes?: string;
+  status?: 'confirmed' | 'cancelled';
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface Testimonial {
@@ -106,4 +116,41 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: 'drinks' | 'roastery' | 'space' | 'bakery';
+  caption: string;
+  image: string;
+  takenAt: string;
+  location: string;
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  category: 'Brew Guides' | 'Origins' | 'Café Culture' | 'Recipes';
+  excerpt: string;
+  content: string[];
+  author: string;
+  authorRole: string;
+  publishedAt: string;
+  readTime: string;
+  image: string;
+  featured?: boolean;
+  brewSpecs?: { label: string; value: string }[];
+}
+
+export interface ContactMessage {
+  id: string;
+  userId?: string;
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
+  createdAt: string;
 }

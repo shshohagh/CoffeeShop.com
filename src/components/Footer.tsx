@@ -1,25 +1,31 @@
 import React from 'react';
 import { Coffee, Phone, Mail, MapPin, Facebook, Instagram, Globe, Twitter, Heart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useRouter } from '../context/RouterContext';
 
 export const Footer: React.FC = () => {
-  const { openFullMenuModal, openTableBooking, openOrderTracker } = useCart();
+  const { openTableBooking, openOrderTracker } = useCart();
+  const { navigate } = useRouter();
 
   return (
-    <footer id="contact" className="bg-[#FAF7F2] border-t border-[#EAE0D3] pt-16 pb-8">
+    <footer className="bg-[#FAF7F2] border-t border-[#EAE0D3] pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main 4-Column Footer Grid matching wireframe */}
+        {/* Main 4-Column Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-8 pb-12 border-b border-[#ECE2D5]">
-          
           {/* Col 1: Brand */}
           <div className="lg:col-span-4 flex flex-col items-start">
-            <a href="#home" className="flex items-center gap-2.5 text-[#2C1810] font-display font-bold text-xl tracking-tight mb-3">
+            <button
+              type="button"
+              onClick={() => navigate('home')}
+              className="flex items-center gap-2.5 text-[#2C1810] font-display font-bold text-xl tracking-tight mb-3"
+            >
               <div className="w-10 h-10 rounded-xl bg-[#4A2E1F] flex items-center justify-center text-white shadow-xs">
                 <Coffee className="w-5 h-5 text-[#F5EFE6]" />
               </div>
-              <span className="text-xl">CoffeeShop<span className="text-[#B86B35]">.com</span></span>
-            </a>
+              <span className="text-xl">
+                CoffeeShop<span className="text-[#B86B35]">.com</span>
+              </span>
+            </button>
             <p className="text-sm font-medium text-[#7A6B63] italic mb-4">
               Good Coffee. Good Mood.
             </p>
@@ -35,21 +41,71 @@ export const Footer: React.FC = () => {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#6B5E57]">
               <li>
-                <a href="#home" className="hover:text-[#4A2E1F] transition-colors">· Home</a>
+                <button
+                  type="button"
+                  onClick={() => navigate('home')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · Home
+                </button>
               </li>
               <li>
                 <button
-                  onClick={openFullMenuModal}
+                  type="button"
+                  onClick={() => navigate('menu')}
                   className="hover:text-[#4A2E1F] transition-colors text-left"
                 >
                   · Menu
                 </button>
               </li>
               <li>
-                <a href="#about" className="hover:text-[#4A2E1F] transition-colors">· About</a>
+                <button
+                  type="button"
+                  onClick={() => navigate('about')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · About
+                </button>
               </li>
               <li>
                 <button
+                  type="button"
+                  onClick={() => navigate('gallery')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · Gallery
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('blog')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · Blog
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('contact')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · Contact
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => navigate('checkout')}
+                  className="hover:text-[#4A2E1F] transition-colors text-left"
+                >
+                  · Checkout
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
                   onClick={openTableBooking}
                   className="hover:text-[#4A2E1F] transition-colors text-left"
                 >
@@ -58,14 +114,12 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => openOrderTracker()}
                   className="hover:text-[#4A2E1F] transition-colors text-left"
                 >
                   · Track Order
                 </button>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-[#4A2E1F] transition-colors">· Contact</a>
               </li>
             </ul>
           </div>
@@ -142,19 +196,17 @@ export const Footer: React.FC = () => {
               </a>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Bar matching wireframe: Dark strip with copyright & love tag */}
+        {/* Bottom Bar */}
         <div className="mt-8 pt-4 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8A7970] gap-3">
-          <p>© 2025 CoffeeShop.com. All Rights Reserved.</p>
+          <p>© 2026 CoffeeShop.com. All Rights Reserved.</p>
           <div className="flex items-center gap-1.5">
             <span>Designed with</span>
             <Heart className="w-3.5 h-3.5 fill-[#B86B35] text-[#B86B35]" />
             <span>for Coffee Lovers</span>
           </div>
         </div>
-
       </div>
     </footer>
   );

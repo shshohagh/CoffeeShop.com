@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Minus, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { FAQItem } from '../types';
+import { IMAGES } from '../lib/images';
 
 export const FAQSection: React.FC = () => {
   const { openTableBooking } = useCart();
@@ -102,7 +103,7 @@ export const FAQSection: React.FC = () => {
             <div className="relative w-full max-w-sm lg:max-w-none">
               <div className="rounded-3xl overflow-hidden shadow-xl border-4 border-[#F0E4D7] bg-[#E8DDD0]">
                 <img
-                  src="/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg"
+                  src={IMAGES.heroCappuccinoLatteArt}
                   alt="Ceramic cup of cappuccino latte art on dark slate"
                   className="w-full h-[360px] sm:h-[420px] object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

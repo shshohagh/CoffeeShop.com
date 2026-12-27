@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { MenuItem } from '../types';
+import { IMAGES } from '../lib/images';
 
 export const SpecialsSection: React.FC = () => {
   const { openCustomizer } = useCart();
@@ -13,7 +14,7 @@ export const SpecialsSection: React.FC = () => {
       category: 'specials',
       price: 5.99,
       description: 'Layered steamed milk, rich espresso shot, and buttery salted caramel drizzle.',
-      image: '/src/assets/images/iced_caramel_macchiato_1794499937755.jpg',
+      image: IMAGES.icedCaramelMacchiato,
     },
     {
       id: 'vanilla-latte',
@@ -21,7 +22,7 @@ export const SpecialsSection: React.FC = () => {
       category: 'specials',
       price: 5.49,
       description: 'Bourbon vanilla bean infusion with silky microfoam and double espresso.',
-      image: '/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg',
+      image: IMAGES.heroCappuccinoLatteArt,
     },
     {
       id: 'cold-brew',
@@ -29,7 +30,7 @@ export const SpecialsSection: React.FC = () => {
       category: 'iced',
       price: 4.99,
       description: '20-hour steeped slow extraction, ultra smooth with chocolate undertones.',
-      image: '/src/assets/images/iced_caramel_macchiato_1794499937755.jpg',
+      image: IMAGES.icedCaramelMacchiato,
     },
   ];
 
@@ -99,7 +100,7 @@ export const SpecialsSection: React.FC = () => {
             <div className="relative w-full max-w-md lg:max-w-none">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#F0E4D7] bg-[#E8DDD0]">
                 <img
-                  src="/src/assets/images/iced_caramel_macchiato_1794499937755.jpg"
+                  src={IMAGES.icedCaramelMacchiato}
                   alt="Tall glass of iced caramel macchiato with whipped cream and caramel drizzle"
                   className="w-full h-[440px] sm:h-[520px] object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

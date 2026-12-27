@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
-import { X, Calendar, Clock, Users, CheckCircle2, AlertCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Calendar, Clock, Users, CheckCircle2, AlertCircle, LogIn } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useFirebase } from '../context/FirebaseContext';
 import { coffeeApi } from '../services/apiClient';
 import { TableBooking } from '../types';
 
 export const TableReservationModal: React.FC = () => {
   const { isTableBookingOpen, closeTableBooking } = useCart();
+  const { user, signInWithGoogle } = useFirebase();
 
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -20,8 +22,14 @@ export const TableReservationModal: React.FC = () => {
   const [notes, setNotes] = useState('');
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<TableBooking | null>(null);
+
+  useEffect(() => {
+    if (user?.displayName && !name) setName(user.displayName);
+    if (user?.email && !email) setEmail(user.email);
+  }, [user?.displayName, user?.email]);
 
   if (!isTableBookingOpen) return null;
 
@@ -60,6 +68,7 @@ export const TableReservationModal: React.FC = () => {
     e.preventDefault();
     if (!validate()) return;
 
+    setSubmitError('');
     setIsSubmitting(true);
     try {
       const booking = await coffeeApi.bookTable({
@@ -74,7 +83,7 @@ export const TableReservationModal: React.FC = () => {
       setConfirmedBooking(booking);
     } catch (err) {
       console.error('Reservation error', err);
-      alert('Unable to book table. Please call us directly.');
+      setSubmitError('Unable to confirm your reservation right now. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -133,7 +142,7 @@ export const TableReservationModal: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="mb-6">
+            <div className="mb-5">
               <span className="px-3.5 py-1 rounded-full bg-[#EAE0D3] text-xs font-semibold text-[#6B4B35]">
                 Café Reservation
               </span>
@@ -143,6 +152,16 @@ export const TableReservationModal: React.FC = () => {
               <p className="text-xs text-[#7A6B63] mt-1">
                 Reserve your favorite nook for coffee meetings, quiet study, or brunch.
               </p>
+              {!user && (
+                <button
+                  type="button"
+                  onClick={() => void signInWithGoogle()}
+                  className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1B3B2B] hover:underline"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign in with Google to save reservation to your account</span>
+                </button>
+              )}
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -249,6 +268,13 @@ export const TableReservationModal: React.FC = () => {
                   className="w-full px-3.5 py-2 rounded-xl bg-white border border-[#D9C8B5] text-xs text-[#2C1810] focus:ring-2 focus:ring-[#B86B35] focus:outline-hidden"
                 />
               </div>
+
+              {submitError && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5 flex items-center gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>{submitError}</span>
+                </p>
+              )}
 
               <div className="pt-2">
                 <button

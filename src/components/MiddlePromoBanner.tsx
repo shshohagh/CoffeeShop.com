@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { IMAGES } from '../lib/images';
 
 export const MiddlePromoBanner: React.FC = () => {
   const { openCart } = useCart();
@@ -18,7 +19,7 @@ export const MiddlePromoBanner: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-6 max-w-2xl">
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shadow-lg border-2 border-white/20 shrink-0 bg-black/20">
                 <img
-                  src="/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg"
+                  src={IMAGES.heroCappuccinoLatteArt}
                   alt="Hot morning coffee cup"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Play } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { IMAGES } from '../lib/images';
 
 export const HeroSection: React.FC = () => {
   const { openCart, openVideoModal } = useCart();
@@ -63,7 +64,7 @@ export const HeroSection: React.FC = () => {
 
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#E7DDD0] bg-[#FAF7F2]">
                 <img
-                  src="/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg"
+                  src={IMAGES.heroCappuccinoLatteArt}
                   alt="Artisanal cup of cappuccino with delicate latte art on saucer with roasted coffee beans"
                   className="w-full h-[380px] sm:h-[460px] object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

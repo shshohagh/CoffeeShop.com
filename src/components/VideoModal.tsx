@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Play, Pause, Volume2, VolumeX, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { IMAGES } from '../lib/images';
 
 export const VideoModal: React.FC = () => {
   const { isVideoModalOpen, closeVideoModal } = useCart();
@@ -22,7 +23,7 @@ export const VideoModal: React.FC = () => {
         {/* Cinematic Video Showcase Container */}
         <div className="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
           <img
-            src="/src/assets/images/hero_cappuccino_latte_art_1794499928007.jpg"
+            src={IMAGES.heroCappuccinoLatteArt}
             alt="Artisanal coffee brewing showcase"
             className="w-full h-full object-cover scale-105 filter brightness-90 animate-pulse duration-3000"
           />

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Sparkles, Award, Coffee, HeartHandshake } from 'lucide-react';
+import { IMAGES } from '../lib/images';
 
 interface ReasonItem {
   title: string;
@@ -78,7 +79,7 @@ export const WhyChooseUsSection: React.FC = () => {
             <div className="relative w-full max-w-lg lg:max-w-none">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#F0E4D7] bg-[#E8DDD0]">
                 <img
-                  src="/src/assets/images/burlap_sack_roasted_beans_1794499928095.jpg"
+                  src={IMAGES.burlapSackRoastedBeans}
                   alt="Burlap sack overflowing with fresh roasted coffee beans and leaves"
                   className="w-full h-[360px] sm:h-[440px] object-cover hover:scale-105 transition-transform duration-700 ease-out"
                   referrerPolicy="no-referrer"

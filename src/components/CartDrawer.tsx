@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
-import { X, Trash2, Plus, Minus, ArrowRight, CheckCircle2, Clock, MapPin, Bike, Store, AlertCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Trash2, Plus, Minus, ArrowRight, CheckCircle2, Clock, MapPin, Bike, Store, AlertCircle, LogIn } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useRouter } from '../context/RouterContext';
+import { useFirebase } from '../context/FirebaseContext';
 import { coffeeApi } from '../services/apiClient';
 import { Order } from '../types';
 
 export const CartDrawer: React.FC = () => {
+  const { navigate } = useRouter();
+  const { user, signInWithGoogle } = useFirebase();
   const {
     isCartOpen,
     closeCart,
@@ -30,8 +34,13 @@ export const CartDrawer: React.FC = () => {
 
   // Validation errors
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
+
+  useEffect(() => {
+    if (user?.displayName && !fullName) setFullName(user.displayName);
+  }, [user?.displayName]);
 
   // Financial calculations
   const tax = parseFloat((subtotal * 0.08875).toFixed(2));
@@ -88,6 +97,7 @@ export const CartDrawer: React.FC = () => {
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError('');
     if (!validateForm()) return;
     if (items.length === 0) return;
 
@@ -98,6 +108,7 @@ export const CartDrawer: React.FC = () => {
         customer: {
           fullName,
           phoneNumber: phone,
+          email: user?.email || undefined,
           deliveryType,
           deliveryAddress: deliveryType === 'delivery' ? address : undefined,
           paymentMethod,
@@ -114,7 +125,7 @@ export const CartDrawer: React.FC = () => {
       clearCart();
     } catch (err) {
       console.error('Order failed', err);
-      alert('Unable to place order. Please try again.');
+      setSubmitError('Unable to place order right now. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -240,7 +251,10 @@ export const CartDrawer: React.FC = () => {
                 </p>
                 <div className="flex flex-col items-center gap-2.5 pt-2">
                   <button
-                    onClick={closeCart}
+                    onClick={() => {
+                      closeCart();
+                      navigate('menu');
+                    }}
                     className="px-6 py-2.5 rounded-full bg-[#4A2E1F] text-white text-xs font-semibold shadow-sm"
                   >
                     Browse Menu
@@ -350,8 +364,20 @@ export const CartDrawer: React.FC = () => {
 
                 {/* Customer Checkout Form with Strict Client-Side Validation */}
                 <form id="checkout-form" onSubmit={handleCheckout} className="space-y-4 pt-2">
-                  <div className="text-xs font-bold text-[#2C1810] uppercase tracking-wider">
-                    Customer Information
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#2C1810] uppercase tracking-wider">
+                      Customer Information
+                    </span>
+                    {!user && (
+                      <button
+                        type="button"
+                        onClick={() => void signInWithGoogle()}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1B3B2B] hover:underline"
+                      >
+                        <LogIn className="w-3 h-3" />
+                        <span>Sync with Google</span>
+                      </button>
+                    )}
                   </div>
 
                   <div>
@@ -519,6 +545,13 @@ export const CartDrawer: React.FC = () => {
                       </div>
                     </div>
                   )}
+
+                  {submitError && (
+                    <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>{submitError}</span>
+                    </p>
+                  )}
                 </form>
 
                 {/* Order Cost Breakdown */}
@@ -555,20 +588,28 @@ export const CartDrawer: React.FC = () => {
 
           {/* Footer Submit CTA */}
           {items.length > 0 && !confirmedOrder && (
-            <div className="p-6 bg-[#FAF7F2] border-t border-[#EAE0D3]">
+            <div className="p-6 bg-[#FAF7F2] border-t border-[#EAE0D3] space-y-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  closeCart();
+                  navigate('checkout');
+                }}
+                className="w-full flex items-center justify-center gap-2.5 bg-[#1B3B2B] hover:bg-[#142D21] text-white font-semibold py-3.5 rounded-full transition-all duration-200 shadow-md"
+              >
+                <span>Open Full Checkout · ${total.toFixed(2)}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
               <button
                 type="submit"
                 form="checkout-form"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2.5 bg-[#4A2E1F] hover:bg-[#382115] disabled:opacity-50 text-white font-semibold py-3.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg active:scale-98"
+                className="w-full flex items-center justify-center gap-2.5 bg-[#4A2E1F] hover:bg-[#382115] disabled:opacity-50 text-white font-semibold py-2.5 rounded-full text-sm transition-all duration-200"
               >
                 {isSubmitting ? (
                   <span>Brewing & Confirming...</span>
                 ) : (
-                  <>
-                    <span>Place Order · ${total.toFixed(2)}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
+                  <span>Quick Place Order Here</span>
                 )}
               </button>
             </div>

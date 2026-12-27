@@ -15,8 +15,10 @@ import {
   Wifi,
   WifiOff,
   ArrowRight,
+  LogIn,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useFirebase } from '../context/FirebaseContext';
 import { coffeeApi } from '../services/apiClient';
 import { Order, OrderStatus } from '../types';
 
@@ -104,6 +106,7 @@ export const OrderTrackerModal: React.FC = () => {
     setActiveOrder,
     openCart,
   } = useCart();
+  const { user, signInWithGoogle } = useFirebase();
 
   const [lookupInput, setLookupInput] = useState('');
   const [lookupError, setLookupError] = useState('');
@@ -284,16 +287,28 @@ export const OrderTrackerModal: React.FC = () => {
                   Place an order from our menu to watch your espresso brew and track your courier in real time.
                 </p>
               </div>
-              <button
-                onClick={() => {
-                  closeOrderTracker();
-                  openCart();
-                }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#4A2E1F] hover:bg-[#382115] text-white text-xs font-semibold shadow-sm transition-colors"
-              >
-                <span>Open Cart & Order</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                <button
+                  onClick={() => {
+                    closeOrderTracker();
+                    openCart();
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#4A2E1F] hover:bg-[#382115] text-white text-xs font-semibold shadow-sm transition-colors"
+                >
+                  <span>Open Cart & Order</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                {!user && (
+                  <button
+                    type="button"
+                    onClick={() => void signInWithGoogle()}
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FAF7F2] hover:bg-[#EFE8DF] border border-[#D9C8B5] text-[#2C1810] text-xs font-semibold transition-colors"
+                  >
+                    <LogIn className="w-3.5 h-3.5 text-[#B86B35]" />
+                    <span>Sign In to Load Past Orders</span>
+                  </button>
+                )}
+              </div>
             </div>
           ) : (
             <>
